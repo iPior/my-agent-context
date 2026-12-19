@@ -96,8 +96,11 @@ conflicts inside the plan itself, such as "existing codes unchanged" next to a
 new code that replaces one for some inputs. Include side effects that change
 what tests observe without changing a rule: new background requests, timers
 or polling break tests that count requests or assert that none happen, and a
-new element in the page changes tab order and element counts. Write "none
-found" when the search finds nothing.
+new element in the page changes tab order and element counts. Trace changed
+callbacks into adapter fixtures as well. A test may supply a placeholder path
+that the new code opens, or assert an exact event sequence that now includes
+an additional notification. Record these fixture changes and the original
+guarantees to preserve. Write "none found" when the search finds nothing.
 
 For a change users see in a browser, plan an end-to-end check in a real
 browser, headless is fine, that drives the running application through each

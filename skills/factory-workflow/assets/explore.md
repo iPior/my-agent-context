@@ -6,6 +6,10 @@ so the next round starts from the last one's scripts rather than rewriting them.
 
 - Keep one script per family of scenarios, and a runner that starts fresh
   servers (and so fresh data) per scenario with the workflow's server helper.
+- For streaming probes, check client receipt and server cleanup separately.
+  A client can receive the last byte while the server still holds a reader.
+  To test idle behavior, wait with a deadline for an observable release signal.
+  Test the busy case separately with a deliberately paused reader.
 - When restarting a server on the same port, close the previous HTTP client
   pool first. For isolated HTTP/1.1 probes, `Connection: close` also prevents
   the next scenario from reusing a socket from the previous process.
