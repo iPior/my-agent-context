@@ -13,6 +13,8 @@ Recheck the approved task digest. Never ship a newer unreviewed commit.
 ## Prepare delivery
 
 1. Verify the intended remote repository, target branch, and branch ownership.
+   For an existing PR, verify both commits even when the installed CLI lacks
+   `baseRefOid`. Use `gh api repos/<owner>/<repo>/pulls/<number> --jq '[.base.sha, .head.sha]'`.
    Honor recorded PR-publication authorization. If absent, prepare a local PR
    title/body and ask the coordinator to obtain authorization before pushing or
    publishing. Plan approval alone does not authorize publication.

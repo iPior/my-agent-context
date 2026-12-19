@@ -198,6 +198,12 @@ or delete dependencies through a snapshot. For a mutation check that needs real
 Git operations, a throwaway `git worktree add --detach` is still allowed;
 remove it with `git worktree remove` before returning.
 
+When the earlier archive lacks an entire package, copy the minimal test
+setup into a labelled snapshot and link its package-local dependencies
+from the task worktree if needed. Document any placeholder exports used
+to load the tests. Distinguish a missing module or placeholder failure
+from a behavioral regression reproduced against existing code.
+
 ## Exploration scripts
 
 Reviewers and builders keep reusable exploration scripts, such as scripted
@@ -251,7 +257,11 @@ ready in place of a new one; when a running server from the same state
 directory holds the port, the error names it. It fails with the last log lines
 when the server exits early (with its exit code or signal) or is not ready
 before `--timeout` seconds (default 60), and stops what it started. Output goes to
-`<name>.log` in the state directory. `stop` sends SIGTERM to the whole group,
+`<name>.log` in the state directory. Scan all output for secrets. For assertions
+about application log fields, separate helper and launcher diagnostics
+(such as the working directory) from the application's own records.
+
+`stop` sends SIGTERM by default or SIGINT with `--signal SIGINT` to the whole group,
 then SIGKILL after `--grace` seconds (default 10), and reports whether the
 port is free. A killed test fixture cannot drop its database or stop its
 container, so give a slow cleanup enough grace. A record

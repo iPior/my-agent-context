@@ -18,7 +18,7 @@ const USAGE = `Usage:
   factory-servers.mjs start --dir <state-dir> --name <name> --port <port> --cwd <dir>
       [--ready-url <url>] [--timeout <seconds>] -- <command> [args...]
   factory-servers.mjs status --dir <state-dir>
-  factory-servers.mjs stop --dir <state-dir> (--name <name> | --all) [--grace <seconds>]
+  factory-servers.mjs stop --dir <state-dir> (--name <name> | --all) [--grace <seconds>] [--signal SIGTERM|SIGINT]
 
 --cwd is required so a server never runs in whatever directory the caller
 happens to be in, such as the main checkout instead of the worktree.
@@ -167,9 +167,9 @@ function logTail(file, lines = 20) {
   }
 }
 
-async function stopGroup(record, graceMs = 10000) {
+async function stopGroup(record, graceMs = 10000, signal = "SIGTERM") {
   if (!ownsGroup(record)) return "not_running";
-  signalGroup(record.pgid, "SIGTERM");
+  signalGroup(record.pgid, signal);
   const deadline = Date.now() + graceMs;
   while (Date.now() < deadline) {
     if (!groupAlive(record.pgid)) return "stopped";
@@ -270,10 +270,12 @@ async function status(args) {
 }
 
 async function stop(args) {
-  const opts = options(args, ["--dir", "--name", "--grace"], ["--all"]);
+  const opts = options(args, ["--dir", "--name", "--grace", "--signal"], ["--all"]);
+  const signal = opts.signal ?? "SIGTERM";
+  if (!["SIGTERM", "SIGINT"].includes(signal)) fail("--signal must be SIGTERM or SIGINT");
   const directory = stateDir(opts.dir);
   if (Boolean(opts.all) === (opts.name !== undefined)) fail("Give exactly one of --name or --all");
-  // How long a server gets to clean up after SIGTERM before SIGKILL. A killed
+  // How long a server gets to clean up after the selected signal before SIGKILL. A killed
   // test fixture cannot drop its database or stop its container.
   const grace = opts.grace === undefined ? 10 : Number(opts.grace);
   if (!/^\d+(?:\.\d+)?$/.test(opts.grace ?? "10") || grace <= 0) fail("--grace must be a positive number of seconds");
@@ -288,7 +290,7 @@ async function stop(args) {
   const result = [];
   let problem = false;
   for (const record of targets) {
-    const outcome = await stopGroup(record, grace * 1000);
+    const outcome = await stopGroup(record, grace * 1000, signal);
     const portInUse = await portBusy(record.port);
     if (outcome !== "still_running") fs.unlinkSync(recordFile(directory, record.name));
     if (outcome === "still_running" || portInUse) problem = true;
