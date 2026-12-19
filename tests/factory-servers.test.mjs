@@ -60,6 +60,12 @@ if (mode === "parent") {
   process.kill(process.pid, "SIGTERM");
 } else if (mode === "silent") {
   setInterval(() => {}, 1000);
+} else if (mode === "interrupt") {
+  process.on("SIGINT", () => {
+    fs.writeFileSync(pidFile + ".interrupt", "SIGINT");
+    process.exit(0);
+  });
+  net.createServer((socket) => socket.end()).listen(Number(port), "127.0.0.1");
 } else if (mode === "slow-exit") {
   // Takes a second to clean up after SIGTERM, like a fixture dropping a database.
   net.createServer((socket) => socket.end()).listen(Number(port), "127.0.0.1");
@@ -89,6 +95,15 @@ try {
     /--cwd .* is not a directory/);
   helper(["stop", "--dir", state], /exactly one/);
   helper(["stop", "--dir", state, "--name", "nothing"], /No record/);
+
+  const interrupt = helper(start("interrupt", port, "interrupt"));
+  const stop = ["stop", "--dir", state, "--name", "interrupt", "--signal"];
+  helper([...stop, "SIGKILL"], /--signal must be/);
+  assert.ok(alive(interrupt.pid));
+  const [interrupted] = helper([...stop, "SIGINT"]);
+  assert.equal(interrupted.outcome, "stopped");
+  assert.equal(interrupted.port_in_use, false);
+  assert.equal(fs.readFileSync(pids + ".interrupt", "utf8"), "SIGINT");
 
   // Start: ready only once the grandchild listens, with the real PIDs recorded.
   const ready = helper(start("web", port, "parent"));

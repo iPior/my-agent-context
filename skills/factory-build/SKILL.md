@@ -25,7 +25,9 @@ reconstruct accepted requirements from a summary or create new run state.
 1. On the initial build, capture baseline checks and current behavior before
    product edits, and save `baseline.md` from the coordinator's template with
    the local toolchain versions and any setup prerequisite the task missed.
-   Record existing failures separately. Do not edit the worktree while a
+   Record existing failures separately. Check for cached task output across
+   worktrees. For fresh baseline and candidate evidence, bypass shared caches
+   where supported (for example, prefix Turbo commands with `TURBO_FORCE=true`). Do not edit the worktree while a
    baseline or final check runs; read code meanwhile. For a bug, demonstrate the reproduction
    against the base where feasible.
 2. Implement the approved behavior with the smallest coherent change. In repair
