@@ -6,6 +6,12 @@ so the next round starts from the last one's scripts rather than rewriting them.
 
 - Keep one script per family of scenarios, and a runner that starts fresh
   servers (and so fresh data) per scenario with the workflow's server helper.
+- When restarting a server on the same port, close the previous HTTP client
+  pool first. For isolated HTTP/1.1 probes, `Connection: close` also prevents
+  the next scenario from reusing a socket from the previous process.
+- When an external probe needs an import-only workspace package, build it
+  first and use dynamic `import()` with the file URL of its ESM entry point.
+  Check the package exports and resolve the path from the assigned worktree.
 - Take ports, sign-in and how to import the project's browser library from the
   task's "Run it by hand" section. Never hard-code a worker's scratch paths;
   pass the evidence prefix and server state directory as arguments.

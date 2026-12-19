@@ -179,7 +179,14 @@ current revision. Never automatically break a lock by guessing elapsed time.
 ## Earlier candidates
 
 Red runs and before/after browser checks need an earlier candidate's source.
-Get it with the helper's `snapshot` command, not a second Git worktree:
+When a snapshot's lockfile differs from the worktree's, `pnpm exec` can
+attempt to reinstall dependencies through the snapshot's links. Run the
+installed test runner directly from the snapshot's working directory.
+For example, use `node node_modules/vitest/vitest.mjs run` at the snapshot
+root if Vitest is installed there. Confirm the runner loads the intended
+snapshot source before treating a failure as regression evidence.
+
+Get the source with the helper's `snapshot` command, not a second Git worktree:
 
 ```sh
 node <workflow-skill>/scripts/factory-run.mjs snapshot --run <run-dir> --sha <full-sha>
