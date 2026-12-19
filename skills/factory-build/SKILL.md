@@ -78,7 +78,11 @@ reconstruct accepted requirements from a summary or create new run state.
    dispatch's standing rules for commit messages over any attribution default
    your harness injects. Then run the final verification on the committed,
    clean tree and start each saved log with `git rev-parse HEAD`, so the
-   evidence belongs to the candidate. Do not push or open a PR. Report
+   evidence belongs to the candidate. For a fresh dependency install check,
+   use a new temporary directory populated from `git archive HEAD` when
+   tracked files suffice. Keep the worktree dependencies intact and avoid
+   snapshots linked to them. Record the source SHA and install result.
+   Do not push or open a PR. Report
    incomplete or blocked work honestly rather than presenting it as a reviewed
    candidate.
 6. Save the assigned `build-NN.md` using the supplied template. State only
