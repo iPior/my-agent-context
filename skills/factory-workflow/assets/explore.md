@@ -6,6 +6,10 @@ so the next round starts from the last one's scripts rather than rewriting them.
 
 - Keep one script per family of scenarios, and a runner that starts fresh
   servers (and so fresh data) per scenario with the workflow's server helper.
+- For CLI probes, document the working directory and resolve the built
+  executable from the assigned worktree. Check that it exists and run a
+  known-good invocation before testing expected failures. If that control
+  fails, report a setup problem and investigate before counting rejections.
 - For streaming probes, check client receipt and server cleanup separately.
   A client can receive the last byte while the server still holds a reader.
   To test idle behavior, wait with a deadline for an observable release signal.
