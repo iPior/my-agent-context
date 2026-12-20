@@ -24,6 +24,10 @@
   version changes and removals, and check that development tooling did not
   enter the production install or image, for example through an optional peer.
   Report what you found as a decision for the reviewer.
+- For a workspace move, separate expected importer path changes from changes
+  to resolved dependencies. Even offline installs can rewrite unrelated
+  snapshots. Preserve existing resolutions where compatible and verify the
+  result with a fresh frozen install using the pinned package manager.
 - Update documentation when behavior requires it. Keep implementation detail out
   of product flows unless it helps users.
 - Inspect the final diff for unrelated edits, generated artifacts, and temporary

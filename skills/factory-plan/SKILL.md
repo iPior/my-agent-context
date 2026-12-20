@@ -26,6 +26,11 @@ or changes dependencies, plan a check of the lockfile diff and of what reaches
 the production install or image. Note the user's standing rules, such as
 attribution and writing style, so they reach every worker.
 
+For a new workspace, compare a tested sibling's package scripts and test
+configuration with the root project's discovery rules. Include a check that
+both the focused command and root suite collect the new tests. A package
+manager workspace glob alone does not guarantee test discovery.
+
 Fill the task's "Run it by hand" section from the project's config files, not
 from memory: how to run one test or scenario (check the runner's real filter
 syntax), how to start each server for exploration with its working directory,
