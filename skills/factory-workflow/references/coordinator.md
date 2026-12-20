@@ -93,8 +93,9 @@ Keep the independent evidence and cut the duplication.
   background, where the harness allows, and read code or explore meanwhile,
   with separate ports and databases. They wait for every check before writing
   the handoff.
-- **Nobody sits waiting on CI.** The shipper pushes, updates the PR, confirms
-  the checks registered on the pushed head, and returns `waiting_ci`. The
+- **Nobody sits waiting on CI.** The shipper pushes, updates the PR, records
+  the checks visible on the pushed head, and returns `waiting_ci` even if
+  expected checks are still registering. The
   coordinator records that stage, then runs the bundled CI wait in the
   background, never a foreground sleep, a hand-written polling loop or an idle
   worker:

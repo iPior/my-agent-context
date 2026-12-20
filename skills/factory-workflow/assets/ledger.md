@@ -7,6 +7,11 @@ token or time figures; never estimate them.
 
 ## Dispatches
 
+For an interrupted dispatch, record the interruption and resume under the
+same dispatch ID. Sum only measured active intervals. If an interval is
+missing, mark the duration "not reported" and label any measured subtotal
+with its exclusions. Exclude idle time between sessions.
+
 | Dispatch | Stage | Round | Model and effort | Tokens | Duration | Result | Findings worked |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
