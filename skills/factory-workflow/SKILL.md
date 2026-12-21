@@ -38,7 +38,10 @@ not assume a child inherits loaded skills or the parent's conversation.
    It creates local records under `~/.pior-factory-runs/`, with a repository key
    derived from the remote identity (or local path). It does not fetch, create
    a worktree, edit the project, install tools, or launch agents. Resolve any
-   warning it prints before planning on that base.
+   warning it prints before planning on that base. When the task depends on
+   work in an open PR, ask the user before init whether to wait for its merge
+   or to stack on its branch (that branch as base, and later as the PR's
+   base), and record the choice in the task.
 3. Use `factory-plan` in the main conversation to inspect, discuss, and record
    the proposed task. Present the concrete plan and obtain approval before the
    first build. Record the actual approval and approved task digest through the

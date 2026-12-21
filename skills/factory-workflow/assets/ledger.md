@@ -10,7 +10,10 @@ token or time figures; never estimate them.
 For an interrupted dispatch, record the interruption and resume under the
 same dispatch ID. Sum only measured active intervals. If an interval is
 missing, mark the duration "not reported" and label any measured subtotal
-with its exclusions. Exclude idle time between sessions.
+with its exclusions. Exclude idle time between sessions. When a worker is
+resumed for another round instead of started fresh, the harness may report
+one running total; record it under the new dispatch marked "cumulative since
+<first dispatch>", and start a fresh worker when per-round cost matters.
 
 | Dispatch | Stage | Round | Model and effort | Tokens | Duration | Result | Findings worked |
 | --- | --- | --- | --- | --- | --- | --- | --- |

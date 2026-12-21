@@ -53,7 +53,11 @@ For each check command, look for ignored inputs it reads and name the step
 that generates them, or mark the command unverified on a clean tree. When a change adds steps to user flows,
 such as an extra click before each action, note existing end-to-end tests
 that already run close to their timeout on the base, so the builder expects
-them.
+them. For behavior that depends on elapsed time, such as rate limits with
+refilling buckets, expiry or debounce, put exact counts and boundaries in
+unit tests with a controlled clock, and have end-to-end tests assert only the
+visible outcome (the message appears), since wall-clock timing in a real
+browser varies from run to run.
 
 Check every criterion that depends on what an installed package offers (a
 theme, a component, a version feature) against the installed package before
