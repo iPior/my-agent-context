@@ -28,6 +28,8 @@ Recheck the approved task digest. Never ship a newer unreviewed commit.
    it, behavior, verification per criterion, limits, follow-ups for deferred
    findings with their reasons, and the factory run figures the dispatch gives
    from the ledger. The PR should be the one place the user needs to read.
+   Write the body to `<run-dir>/evidence/ship-NN-pr-body.md`, with your
+   round as NN, and publish from that file.
    CI cannot have finished at publish time, so write the "CI on this head"
    line as pending with the expected check names; the coordinator fills it
    in after its CI wait.

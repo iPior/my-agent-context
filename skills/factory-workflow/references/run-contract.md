@@ -237,6 +237,16 @@ the task gives. A worker that adds a scenario lists it in the README with its
 round; nobody deletes another worker's scenario. A later dispatch reruns the
 relevant scenarios before writing new ones.
 
+Unit-level probes that must import the project's test setup by relative
+path, such as extra cases for the project's test runner, live in a labelled
+snapshot of the candidate (`--label <your handoff name>`) instead; list each
+probe file and its snapshot path in `explore/README.md` so later rounds can
+rerun it. A probe that asserts a known defect pins that finding: name it so,
+for example `pins R1-F1`, and record that expectation in the README. When a
+repair fixes the finding, the rerun inverts or retires that probe and says
+so, so a failing pinned probe is never read as a regression and a good
+result never leaves the log at a nonzero exit.
+
 ## CI wait
 
 The coordinator waits for CI with the bundled script, in the background:

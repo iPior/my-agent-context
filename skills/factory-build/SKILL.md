@@ -42,7 +42,10 @@ need inspection.
    does not stop at the first, and save that failing run as evidence. Take it
    from the final text of each test: if you change a test after its failing
    run, run it against the unchanged source again, and count in the handoff
-   only the tests that failed in the saved run. To run
+   only the tests that failed in the saved run. When new failing cases share
+   a parametrized test family with regression cases that pass on the
+   unchanged source too, keep them together, run the whole family, and list
+   by name the cases that failed; count only those as red. To run
    a test against an earlier candidate, use the status helper's `snapshot`
    command with `--label <your handoff name>` (see "Earlier candidates" in the
    run contract). Fix supported defects and explain disagreements with
