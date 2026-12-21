@@ -99,6 +99,20 @@ Trim sensitive data before saving evidence; keep records local and out of produc
 commits. Ignoring these paths in a project is unnecessary because they live outside
 it. Do not commit `.pior-factory-runs` into this context repository either.
 
+## Verifying operator instructions
+
+When a guide is part of acceptance, inspect the final candidate's command
+blocks before running them. Exercise the published commands in order on
+disposable fixtures within the approved scope. Check the result as well as
+the exit code, for example by verifying known files in a backup. Record
+substitutions and untested steps in the handoff. A successful fallback
+proves only that fallback. Retest the published example after edits.
+
+Keep isolation without changing the behavior under test. For example, an
+explicit Compose project name can change how commands resolve configuration.
+To test default project discovery, use a uniquely named temporary directory
+with the intended Compose file and omit the project override.
+
 ## Status helper
 
 Requires Node.js >=16.7 and Git. It has no dependencies and does not launch
