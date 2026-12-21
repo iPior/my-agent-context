@@ -41,19 +41,18 @@ Recheck the approved task digest. Never ship a newer unreviewed commit.
    `gh pr edit`, which fails on some repositories with a GraphQL error about
    the deprecated Projects (classic) feature. Re-read the PR body to confirm
    it changed.
-4. Read actual checks for the current PR head. Checks can take a moment to
-   register after a push, so wait until they appear before watching; an empty
-   list right after publishing is not "no CI". Confirm each check ran against
-   the published head SHA. Read them from the check-runs API, for example
+4. Read checks once for the published PR head. Confirm each check matches
+   the published SHA. Use the check-runs API, for example
    `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`, which works on every
    gh version; some installed versions of `gh pr checks` have no `--json`.
    Green means required checks have passed. When the repository configures no
    required checks, every check that ran must have passed, and the handoff says
    that none is enforced. Pending/missing/unreadable checks remain waiting or
    blocked. If there is no CI configured, report it; never invent a pass.
-   Once the checks have registered on the published head, return; do not
-   wait for them to finish unless the dispatch says so. The coordinator
-   watches them.
+   If expected checks are missing, including an empty result, record what
+   is missing and return `waiting_ci`. The coordinator's bundled CI wait
+   watches both registration and completion. Leave a partial set of passing
+   checks pending until all expected checks appear.
 5. Save the assigned `ship-NN.md` with PR URL and draft state, base and full
    head SHA, preconditions checked, check states/links, workflow friction, and
    a verdict: `ready_for_human` (only if every check had already finished and

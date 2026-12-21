@@ -241,6 +241,10 @@ an existing log. It only reads; it never reruns or changes checks or the PR.
 
 ## Server helper
 
+Use 1 to 40 characters for `--name`. Start with a lowercase ASCII letter or
+digit and use only lowercase ASCII letters, digits and hyphens. For a probe
+using `SIGTERM`, a valid name is `worker-sigterm`.
+
 Workers that run the application outside its committed test runner, such as a
 reviewer's exploration or a builder's reproduction, start and stop it with the
 bundled server helper instead of backgrounding processes by hand. It is a plain
