@@ -20,6 +20,10 @@ the coordinator before writing. Only one worker may change the task branch.
 If the run directory or shared contract is missing, return a blocker. Do not
 reconstruct accepted requirements from a summary or create new run state.
 
+If ripgrep is unavailable, use `git grep` to search tracked files and
+`git ls-files --others --exclude-standard` to find new files that still
+need inspection.
+
 ## Implement and prove
 
 1. On the initial build, capture baseline checks and current behavior before
@@ -80,7 +84,10 @@ reconstruct accepted requirements from a summary or create new run state.
    clean tree and start each saved log with `git rev-parse HEAD`, so the
    evidence belongs to the candidate. For a fresh dependency install check,
    use a new temporary directory populated from `git archive HEAD` when
-   tracked files suffice. Keep the worktree dependencies intact and avoid
+   tracked files suffice. Prefer automatic cleanup scoped to that directory,
+   such as Python's `tempfile.TemporaryDirectory()` when available. Wait for
+   child processes to exit before leaving the scope and save evidence in
+   the run directory. Keep the worktree dependencies intact and avoid
    snapshots linked to them. Record the source SHA and install result.
    Do not push or open a PR. Report
    incomplete or blocked work honestly rather than presenting it as a reviewed
