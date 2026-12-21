@@ -28,7 +28,9 @@ when the harness has no dedicated worker type, start a general-purpose
 subagent and name the stage skill's path in its brief. Fill a new copy of the
 [dispatch template](../assets/dispatch.md) for every dispatch, save it as
 `dispatch-<stage>-NN.md`, and make the worker's prompt point at that file
-rather than restating it; two sources drift. Give each worker the filled template,
+rather than restating it; two sources drift. Write dispatch files with the
+file tool or a quoted heredoc (`<<'EOF'`): an unquoted heredoc runs any
+backtick command in the text, in the coordinator's directory. Give each worker the filled template,
 including absolute paths to its stage skill, shared run contract, task, status,
 worktree, input handoffs, output handoff, and evidence directory. Specify the
 pinned base/candidate commits, permitted actions, and whether it must return

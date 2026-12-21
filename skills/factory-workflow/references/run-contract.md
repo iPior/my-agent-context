@@ -38,13 +38,19 @@ to a scratch directory outside the worktree.
   detached worktree for experiments that must overlap a long check. Do not
   run other servers or browser sessions while a suite runs either: the extra
   load makes timing-sensitive tests time out and the log then proves nothing.
+- **Keep secrets off the screen.** Local development backends and tools
+  often keep admin keys or instance secrets in their state and config files.
+  Never print such a file; extract only the field you need, such as a port,
+  with a parser, and keep any secret out of handoffs and evidence.
 - **Measure before claiming.** A handoff states only what was measured, with
   the command or evidence path. Write "not measured" rather than inferring.
 - **Long checks in the background.** Start any check that can run longer than
   about three minutes (full suites, e2e runs, builds) in the background
   yourself and wait for its completion notice. Some harnesses move a long
   foreground command to the background on their own, which splits one check
-  into two notices and makes its exit status easy to miss.
+  into two notices and makes its exit status easy to miss. The same happens
+  to a long foreground `sleep` used to wait: wait for the completion notice
+  or the harness's own wait or monitor tool instead.
 - **Name tests by behavior.** Test names describe the behavior they check,
   never only a finding ID: IDs such as R3-F1 restart in every run, so a
   filter on one also matches older tests. When an ID helps, add it after the
@@ -217,7 +223,11 @@ against the candidate's new tests (a red run), make your own copy with
 test files into it. The links point into the task worktree, so never install
 or delete dependencies through a snapshot. For a mutation check that needs real
 Git operations, a throwaway `git worktree add --detach` is still allowed;
-remove it with `git worktree remove` before returning.
+remove it with `git worktree remove` before returning. Use the same kind of
+throwaway worktree, with its own dependency install, when a tool refuses the
+snapshot's linked `node_modules`, for example a bundler that rejects a
+dependency directory outside the project root (Next.js with Turbopack during
+`next build`); name it in the handoff.
 
 When the earlier archive lacks an entire package, copy the minimal test
 setup into a labelled snapshot and link its package-local dependencies
@@ -275,6 +285,8 @@ bundled server helper instead of backgrounding processes by hand. It is a plain
 command, not a service: it starts each server in its own process group, records
 the real PID, its start time and the port under a state directory, waits until
 the port (and an optional URL) answers, and stops exactly that group later.
+A committed test runner that starts its own servers, such as an end-to-end
+global setup, keeps doing so; the helper is not required inside it.
 
 ```sh
 E2E_API_PORT=3373 node <workflow-skill>/scripts/factory-servers.mjs start --dir <run-dir>/servers \
