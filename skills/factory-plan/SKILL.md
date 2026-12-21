@@ -46,7 +46,11 @@ server), and whether end-to-end scenarios share data across files, which
 decides how new scenarios must isolate theirs. Copy each command verbatim
 from a CI workflow, package script or project document and name its source.
 Mark a command you composed yourself as unverified, so the builder runs it
-first and corrects it in the handoff. When a change adds steps to user flows,
+first and corrects it in the handoff. A command that passes in the main
+checkout may rely on ignored generated output there, such as framework route
+types, code generation output or build caches, which a clean worktree lacks.
+For each check command, look for ignored inputs it reads and name the step
+that generates them, or mark the command unverified on a clean tree. When a change adds steps to user flows,
 such as an extra click before each action, note existing end-to-end tests
 that already run close to their timeout on the base, so the builder expects
 them.
@@ -54,7 +58,10 @@ them.
 Check every criterion that depends on what an installed package offers (a
 theme, a component, a version feature) against the installed package before
 writing it; a criterion the dependency cannot meet becomes a scope question
-before approval, not a builder's deviation. When the work starts from material
+before approval, not a builder's deviation. Check implementation hints the
+same way: when the task suggests a technique, such as how tests fake a
+network call, read the installed docs section it comes from, including what
+that section advises against, not only that the API exists. When the work starts from material
 that is not on the base commit, such as an uncommitted prototype or mockups,
 copy it into the run's `reference/` directory and name it in the task as
 read-only reference.
@@ -117,7 +124,11 @@ test that CI runs. The builder writes and runs that
 check; the reviewer re-runs it and also explores the application independently.
 Planning runs nothing. If no browser can run here, or sign-in cannot be automated,
 say so before approval and make skipping it an explicit proposal for the user,
-never a silent limit.
+never a silent limit. A common case is sign-in through a real third-party
+OAuth provider with no fixture provider or test-session seam: propose
+backend tests through the project's test harness for the criteria behind
+sign-in, plus a named browser check by the user before merging, and carry
+the waiver into the PR.
 
 Keep the review summary to one screen when practical. Do not require approval
 of routine file-by-file edits. For a bug, plan a concrete reproduction before

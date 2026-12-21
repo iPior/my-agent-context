@@ -131,6 +131,8 @@ from checks that passed.
 Decide every review finding by ID in the repair dispatch: fix, fix if simple,
 or skip with a reason. Do not paraphrase a finding's extent. A listed ID means
 the whole finding as the reviewer wrote it; name any excluded part explicitly.
+When a fix bends the literal wording of an acceptance criterion, name that
+criterion in the dispatch and say which wins and in which states.
 
 Reviewers mark findings blocking or nonblocking. A pass may carry nonblocking
 findings. Triage them yourself, then tell the user your recommendation for each

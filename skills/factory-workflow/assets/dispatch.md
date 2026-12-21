@@ -38,6 +38,9 @@ harness injects, including automatic attribution or co-author lines.
 
 A finding listed by ID applies as the reviewer wrote it, in full, unless the
 disposition states an exclusion. Read the finding in the review handoff.
+If a disposition conflicts with an acceptance criterion's wording and the
+dispatch does not say which wins, keep the criterion where they conflict,
+apply the fix elsewhere, and report the conflict.
 
 Write the handoff before returning; return its path and relevant SHA. Record
 anything in the skills, contract, or environment that slowed or confused the
