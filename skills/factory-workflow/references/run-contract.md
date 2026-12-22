@@ -85,6 +85,11 @@ role, and timestamp. Separate observed evidence from claims and proposals.
 Timestamps are when the handoff was written, not an ordering guarantee; order
 stages by status revision and SHAs.
 
+For workspace checks, record the working directory relative to the
+worktree alongside the command. Before running a package-relative probe,
+confirm its entry point resolves from that directory. Use Git for tracked
+file searches and Node for JSON checks if optional shell tools are missing.
+
 Start each evidence log with the full commit it ran against (`git rev-parse
 HEAD`) and whether the tree was clean, and end it with the command's exit
 status (`exit: <code>`). A log without that last line was cut off, for example

@@ -20,6 +20,11 @@
   as a decision beyond the plan with its old and new expectation.
 - Reuse project formatters and validation commands. Change lockfiles only when
   required, using the project's package manager.
+- For a transitive security fix, identify the parent dependency and its
+  declared range. If pnpm rejects a versioned transitive update and the
+  range admits a fix, retry the scoped update without the version suffix.
+  Verify each affected production path resolves to a patched version.
+  Report any remaining affected paths before widening the update.
 - After adding or changing a dependency, read the lockfile diff for unrelated
   version changes and removals, and check that development tooling did not
   enter the production install or image, for example through an optional peer.
