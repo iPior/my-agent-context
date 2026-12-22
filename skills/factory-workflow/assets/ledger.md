@@ -18,6 +18,12 @@ one running total; record it under the new dispatch marked "cumulative since
 | Dispatch | Stage | Round | Model and effort | Tokens | Duration | Result | Findings worked |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
+**Totals:** none yet
+
+Update the totals line with every row: tokens, duration, and the dispatches
+they cover, for example "build-01 to review-02". Name what is left out, such
+as planning and coordination when the harness gives no figure for them.
+
 ## Findings
 
 One row per finding lineage. A recurrence or partial fix keeps the root ID
