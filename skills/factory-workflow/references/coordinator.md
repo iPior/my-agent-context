@@ -151,7 +151,9 @@ control type, an empty neighbour, a neighbour that changed too, focus outside
 the area. In each repair dispatch, name the finding's case family and require
 the builder to cover the siblings with tests, not only the reported case. A
 reviewer that keeps finding new siblings of one family round after round is a
-sign the family was never named; name it before the next round. Put all nonblocking findings you
+sign the family was never named; name it before the next round. Name the
+opposite failure too: a repair that hides a stale message can also drop one
+the user still needs, so require a test for each side. Put all nonblocking findings you
 fix from one review into a single repair round rather than one round each.
 Never defer a finding to keep a round in reserve for CI: CI repairs have their
 own budget (see "Repair and escalation"). Use what the user has said about

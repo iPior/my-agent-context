@@ -31,8 +31,14 @@ so the next round starts from the last one's scripts rather than rewriting them.
   that need two taps within one redraw. For those, call the element's own
   `click()` several times inside one page script.
 - Take ports, sign-in and how to import the project's browser library from the
-  task's "Run it by hand" section. Never hard-code a worker's scratch paths;
-  pass the evidence prefix and server state directory as arguments.
+  task's "Run it by hand" section. Never hard-code a worker's scratch paths or
+  the worktree; pass the worktree, evidence prefix and server state directory
+  as arguments, so a script also runs on an earlier candidate or in a later
+  run. Let the runner take a scenario name, so one can be rerun alone.
+- To move a page's clock by minutes, use a jump (Playwright's
+  `clock.fastForward`) rather than `clock.runFor`, which replays every timer
+  and animation frame and can take minutes on an animated page. Use `runFor`
+  only when each tick matters.
 - Before relying on a script copied from an earlier run, run it on this run's
   base at every size and state you plan to compare. It may expect a layout
   that a later round changed, or write to a hard-coded folder. Fix the copy
