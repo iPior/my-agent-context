@@ -23,6 +23,10 @@ so the next round starts from the last one's scripts rather than rewriting them.
 - Take ports, sign-in and how to import the project's browser library from the
   task's "Run it by hand" section. Never hard-code a worker's scratch paths;
   pass the evidence prefix and server state directory as arguments.
+- Before relying on a script copied from an earlier run, run it on this run's
+  base at every size and state you plan to compare. It may expect a layout
+  that a later round changed, or write to a hard-coded folder. Fix the copy
+  or list what it no longer covers.
 - When you add or change a scenario, list it below with the round that added
   it. Never delete another worker's scenario; mark it obsolete instead.
 - Before reading focus, computed style or the accessibility tree, wait for

@@ -267,6 +267,13 @@ Do not deploy, auto-merge, force-push, discard edits, or delete worktrees as a
 side effect of this workflow. If ordinary push fails because the remote advanced,
 inspect and route reconciliation through the builder and a new review.
 
+When the user explicitly authorizes you to merge this run's PR, record their
+words in the publication note. Merge only at ready_for_human, pin the merge to
+the reviewed head (`gh pr merge <n> --match-head-commit <sha>`), and first
+check the project's own merge and deploy precautions, such as not deploying
+while the product is in use. If a precaution fails, hold the merge and ask.
+This authority covers that PR only, not later runs.
+
 Mark ready_for_human only after the latest candidate passed review and required
 CI is green, or after an explicit user decision accepts a documented absent or
 unavailable check. Distinguish that exception from green CI in the final report.
@@ -346,5 +353,9 @@ permission, but it only ever opens a draft: the user reviews and merges.
    When an open improvement PR already covers an entry, reference it rather
    than duplicating the change.
 
-Never merge the improvement PR or install its changes; the installed skills
-change only after the user merges and reinstalls.
+Never merge the improvement PR or install its changes unless the user
+explicitly asked for that in this run; otherwise the installed skills change
+only after the user merges and reinstalls. Before installing, read the
+`status.json` of the other runs under the run root: a run in a building,
+reviewing, shipping or waiting_ci stage would be split across two versions of
+the skills. Wait for it to finish, or ask the user.
