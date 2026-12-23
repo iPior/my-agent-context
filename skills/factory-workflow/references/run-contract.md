@@ -93,8 +93,13 @@ stages by status revision and SHAs.
 
 For workspace checks, record the working directory relative to the
 worktree alongside the command. Before running a package-relative probe,
-confirm its entry point resolves from that directory. Use Git for tracked
-file searches and Node for JSON checks if optional shell tools are missing.
+confirm its entry point resolves from that directory. When a probe stubs
+a dependency across workspaces, resolve it from the importing package with
+the same module loader the application uses. Check that a control case
+reaches the stub before relying on a missing call as evidence. For a child
+process, also check that the fixture started and recorded its observations.
+Use Git for tracked file searches and Node for JSON checks if optional
+shell tools are missing.
 
 Start each evidence log with the full commit it ran against (`git rev-parse
 HEAD`) and whether the tree was clean, and end it with the command's exit

@@ -42,7 +42,9 @@ Recheck the approved task digest. Never ship a newer unreviewed commit.
    `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -F body=@<file>`, not
    `gh pr edit`, which fails on some repositories with a GraphQL error about
    the deprecated Projects (classic) feature. Re-read the PR body to confirm
-   it changed.
+   it changed. For an exact comparison, parse the REST response as JSON
+   and compare its decoded `body` string with the submitted file contents.
+   Redirecting `gh api --jq .body` to a file can add a trailing newline.
 4. Read checks once for the published PR head. Confirm each check matches
    the published SHA. Use the check-runs API, for example
    `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`, which works on every
