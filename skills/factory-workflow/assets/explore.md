@@ -20,6 +20,16 @@ so the next round starts from the last one's scripts rather than rewriting them.
 - When an external probe needs an import-only workspace package, build it
   first and use dynamic `import()` with the file URL of its ESM entry point.
   Check the package exports and resolve the path from the assigned worktree.
+- For load and concurrency checks, use the client library and transport the
+  application itself uses. Another client for the same backend, such as a
+  plain HTTP one, can retry or queue differently and report losses that users
+  would never see.
+- To compare speed before and after a change, alternate the two versions on
+  one backend in the same session. Separate runs also measure whatever else
+  the machine was doing.
+- Browser drivers wait between clicks, so their click call can hide defects
+  that need two taps within one redraw. For those, call the element's own
+  `click()` several times inside one page script.
 - Take ports, sign-in and how to import the project's browser library from the
   task's "Run it by hand" section. Never hard-code a worker's scratch paths;
   pass the evidence prefix and server state directory as arguments.
