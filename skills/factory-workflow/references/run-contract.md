@@ -26,7 +26,7 @@ A worktree shares one repository with the user's checkout: stashes, refs and
 config are repository-wide. Workers never use `git stash`, never create or
 delete branches or tags other than the assigned branch, and never change Git
 config. To set work aside, commit it on the assigned branch or copy the files
-to a scratch directory outside the worktree.
+to your scratch folder in the run directory (see "Worker safety").
 
 ## Worker safety
 
@@ -42,6 +42,12 @@ to a scratch directory outside the worktree.
   often keep admin keys or instance secrets in their state and config files.
   Never print such a file; extract only the field you need, such as a port,
   with a parser, and keep any secret out of handoffs and evidence.
+- **Own scratch folder.** Put temporary files, throwaway worktrees and tool
+  output folders in `<run-dir>/scratch/<your handoff name>/`, never loose in
+  `/tmp` or in a scratch directory shared with the session, where nobody can
+  tell whose files they are. Before returning, remove throwaway worktrees
+  with `git worktree remove`, then delete your own scratch folder only.
+  Anything a later reader needs belongs in `evidence/` or `explore/`.
 - **Measure before claiming.** A handoff states only what was measured, with
   the command or evidence path. Write "not measured" rather than inferring.
 - **Long checks in the background.** Start any check that can run longer than
@@ -232,7 +238,8 @@ remove it with `git worktree remove` before returning. Use the same kind of
 throwaway worktree, with its own dependency install, when a tool refuses the
 snapshot's linked `node_modules`, for example a bundler that rejects a
 dependency directory outside the project root (Next.js with Turbopack during
-`next build`); name it in the handoff.
+`next build`). Create it at `<run-dir>/scratch/<your handoff name>/<first 12
+characters of the SHA>` and name it in the handoff.
 
 When the earlier archive lacks an entire package, copy the minimal test
 setup into a labelled snapshot and link its package-local dependencies

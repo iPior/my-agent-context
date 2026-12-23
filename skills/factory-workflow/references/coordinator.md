@@ -256,8 +256,12 @@ unspecified external publication. Keep merge authority with the user.
 Make the PR the one place the user needs to read. The shipper fills the
 [PR template](../assets/pr.md) from the approved task, the reviewed handoffs and
 the ledger, including the blast radius the plan recorded and the reviewer
-checked. Pass the ledger's current totals in the shipping dispatch, and update
-the PR body when a later candidate or repair changes them.
+checked. Pass the ledger's totals line in the shipping dispatch, and update
+the PR body when a later candidate or repair changes them. Take each worker's
+figures from its completion notice, not from an interim count: a report can
+arrive before the final figure. Record the reviewer's final figure before
+writing the shipping dispatch. That dispatch cannot include its own cost, so
+say the total excludes shipping; you add it after the CI wait.
 
 Do not deploy, auto-merge, force-push, discard edits, or delete worktrees as a
 side effect of this workflow. If ordinary push fails because the remote advanced,

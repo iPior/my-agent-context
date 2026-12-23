@@ -38,7 +38,9 @@ ports and required variables, the fixture identities or test-session method
 for sign-in, variables that offline commands such as code generators still
 read, and the names and order of the CI checks expected on the PR head,
 including jobs that start only after another finishes, with their count for
-the CI wait. For a browser-facing task, also give what exploration scripts
+the CI wait. Take the count from the check runs on a recent PR's head commit
+(`gh api repos/<owner>/<name>/commits/<sha>/check-runs`), not only from the
+workflow files: installed apps, such as a hosting provider, add their own. For a browser-facing task, also give what exploration scripts
 outside the project need: the absolute path to import the project's browser
 library from, the variables that move the end-to-end servers off their default
 ports, how to get fresh data per scenario (for example restarting a fixture

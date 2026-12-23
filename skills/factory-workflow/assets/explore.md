@@ -35,6 +35,13 @@ so the next round starts from the last one's scripts rather than rewriting them.
 - For before/after screenshot comparisons, emulate reduced motion (for
   example Playwright's `reducedMotion: 'reduce'`) so animated backgrounds or
   entrance animations do not make unchanged pages differ.
+- A full-page screenshot can briefly resize the viewport, which can cross a
+  layout breakpoint and fire resize handlers. When a page reacts to its
+  size, take viewport-sized captures instead (set a tall viewport first), and
+  never read focus or layout state after a full-page capture.
+- Send the browser tool's own output folder (for example Playwright's
+  `outputDir`) to your scratch folder in the run directory, not to `/tmp`,
+  so finished runs leave nothing behind.
 - Scripts here are run records, not project code. Never copy them into the
   project's commits.
 
