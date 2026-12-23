@@ -95,6 +95,13 @@ need inspection.
    child processes to exit before leaving the scope and save evidence in
    the run directory. Keep the worktree dependencies intact and avoid
    snapshots linked to them. Record the source SHA and install result.
+   When the full run fails only in a test and code the change does not touch,
+   do not just rerun until it passes. Keep the failed log, rerun the full
+   suite once on the same commit, and measure the failing step repeatedly on
+   the base and the candidate in alternating batches; one unalternated pair
+   can show a difference that is only noise. Report both full runs and both
+   failure rates. If the candidate fails clearly more often, treat it as a
+   regression.
    Do not push or open a PR. Report
    incomplete or blocked work honestly rather than presenting it as a reviewed
    candidate.

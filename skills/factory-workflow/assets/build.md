@@ -34,7 +34,9 @@ materially different from the earlier attempt.
 
 Final verification ran on the committed candidate; each log starts with the
 commit it ran against. Report only measured results; write "not measured"
-rather than inferring. List the saved failing (red) runs.
+rather than inferring. List the saved failing (red) runs. When a full run
+failed in an intermittent test the change does not touch, list the failed run,
+the rerun, and the failure rates measured on the base and the candidate.
 
 | Criterion | Before | After | Evidence path / command / exit result |
 | --- | --- | --- | --- |
