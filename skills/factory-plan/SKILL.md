@@ -61,6 +61,21 @@ unit tests with a controlled clock, and have end-to-end tests assert only the
 visible outcome (the message appears), since wall-clock timing in a real
 browser varies from run to run.
 
+State a rate limit as both its steady rate and its largest burst, read from
+the installed limiter. A token bucket whose capacity equals its rate lets
+almost twice the rate through in the first period after a quiet spell, so
+"at most N a minute" would be false. Tell the user both numbers.
+
+When many users can write at the same moment, list every row or counter that
+each write touches, including the ones a library keeps, such as a limiter.
+One row shared by all of them makes writes wait or fail together. Decide
+before approval whether to split it, and what precision that gives up, and
+add a criterion or a check for the delay of a realistic burst.
+
+When the end-to-end projects depend on each other, do not make new specs
+depend on a project with a known intermittent test unless they need what it
+sets up: one unrelated failure there stops the new specs from running.
+
 Check every criterion that depends on what an installed package offers (a
 theme, a component, a version feature) against the installed package before
 writing it; a criterion the dependency cannot meet becomes a scope question
