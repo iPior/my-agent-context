@@ -43,7 +43,8 @@ the CI wait. Take the count from the check runs on a recent PR's head commit
 workflow files: installed apps, such as a hosting provider, add their own. For a browser-facing task, also give what exploration scripts
 outside the project need: the absolute path to import the project's browser
 library from, the variables that move the end-to-end servers off their default
-ports, how to get fresh data per scenario (for example restarting a fixture
+ports, any port that has no such variable (workers then share a lock, see
+"Checks that use fixed ports" in the run contract), how to get fresh data per scenario (for example restarting a fixture
 server), and whether end-to-end scenarios share data across files, which
 decides how new scenarios must isolate theirs. Copy each command verbatim
 from a CI workflow, package script or project document and name its source.
@@ -91,7 +92,10 @@ Record the blast radius while you read the code: what a merge affects
 (components, routes, screens, users), schema and data changes with their
 compatibility and rollback, contracts and who consumes them, deploy order and
 steps outside the repository, how a failure would show and how to roll back,
-and what is deliberately left untouched. When the task adds a production
+and what is deliberately left untouched. For the rollback, read what the old
+code does with rows only the new code writes: a lookup that expects one row
+can fail on two, and an old schema can reject new fields. Say what must stay
+in place and when a rollback is safe. When the task adds a production
 setting, secret or variable, trace where the deploy path passes it through
 (deploy workflow, environment allowlists, compose files) and list each file.
 Mark what you verified and what you

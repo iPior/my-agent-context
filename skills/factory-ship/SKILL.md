@@ -18,7 +18,8 @@ Recheck the approved task digest. Never ship a newer unreviewed commit.
    Honor recorded PR-publication authorization. If absent, prepare a local PR
    title/body and ask the coordinator to obtain authorization before pushing or
    publishing. Plan approval alone does not authorize publication.
-2. Push the reviewed branch using a normal non-forced push. For unexpected
+2. Push the reviewed branch using a normal non-forced push, without `-u`:
+   upstream tracking is written to the Git config the user's checkout shares. For unexpected
    remote commits or conflicts, return evidence to the coordinator. Do not reset,
    rebase, merge, or repair code here.
 3. Create the PR, or update the existing task PR, as a draft when the

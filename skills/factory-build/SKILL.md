@@ -42,7 +42,10 @@ need inspection.
    does not stop at the first, and save that failing run as evidence. Take it
    from the final text of each test: if you change a test after its failing
    run, run it against the unchanged source again, and count in the handoff
-   only the tests that failed in the saved run. When new failing cases share
+   only the tests that failed in the saved run. Check that each failed on the
+   behavior, not on a name or argument the unchanged source does not know;
+   such a rejection proves nothing, so leave the new input out of the red
+   run where the scenario allows. When new failing cases share
    a parametrized test family with regression cases that pass on the
    unchanged source too, keep them together, run the whole family, and list
    by name the cases that failed; count only those as red. When the suite is

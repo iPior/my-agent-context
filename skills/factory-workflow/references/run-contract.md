@@ -274,6 +274,31 @@ repair fixes the finding, the rerun inverts or retires that probe and says
 so, so a failing pinned probe is never read as a regression and a good
 result never leaves the log at a nonzero exit.
 
+## Checks that use fixed ports
+
+Two runs of one repository can be active at once, and their end-to-end suites
+often use the same ports. Checking that a port is free and then starting is
+not enough: two waiting workers can both see it free. When the task lists
+fixed ports, start every command that uses them, committed suites and
+exploration servers alike, under one lock per repository, in the background:
+
+```sh
+flock -o -w 7200 -E 75 <run-root>/<repo-key>/ports.lock <command>
+```
+
+The path is the parent of the run directory, so all runs of the repository
+share it. The command starts when the lock is free and `flock` returns its
+exit code, or 75 when the wait timed out without starting it. `-o` keeps the
+lock from being held by a server the command leaves behind. Do not wrap the
+server helper's `start`, which returns while the server keeps running; wrap a
+script that starts, explores and stops. Never delete the lock file.
+
+The lock only covers workers that use it. Check that the ports are free once
+you hold it, and if something else has them, wait or report it; never stop a
+process you did not start. Without `flock` (macOS has none by default), check
+the ports before each start and tell the coordinator when another run is
+active. Leave time spent waiting out of claims about how long a check takes.
+
 ## CI wait
 
 The coordinator waits for CI with the bundled script, in the background:
