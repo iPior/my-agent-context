@@ -42,6 +42,9 @@ to your scratch folder in the run directory (see "Worker safety").
   often keep admin keys or instance secrets in their state and config files.
   Never print such a file; extract only the field you need, such as a port,
   with a parser, and keep any secret out of handoffs and evidence.
+- **Apply environment isolation from the first probe.** When the task calls
+  for an isolated home or package manager configuration, use it for version
+  queries too. Even a version check can load user registry settings.
 - **Own scratch folder.** Put temporary files, throwaway worktrees and tool
   output folders in `<run-dir>/scratch/<your handoff name>/`, never loose in
   `/tmp` or in a scratch directory shared with the session, where nobody can
@@ -245,6 +248,15 @@ snapshot's linked `node_modules`, for example a bundler that rejects a
 dependency directory outside the project root (Next.js with Turbopack during
 `next build`). Create it at `<run-dir>/scratch/<your handoff name>/<first 12
 characters of the SHA>` and name it in the handoff.
+
+A snapshot can silently load a newer workspace package through a linked
+dependency or its compiled output, even with an unchanged lockfile. For a
+regression test across packages, check where the earlier importing package
+resolves each changed dependency. If it resolves to the current worktree,
+extract the earlier commit with `git archive` into your own scratch directory,
+install from its frozen lockfile and build its workspace dependencies there.
+Confirm the resolved paths before running the test and record them in the
+handoff. Use the detached worktree option above if the build requires Git.
 
 When the earlier archive lacks an entire package, copy the minimal test
 setup into a labelled snapshot and link its package-local dependencies
